@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>IgniteCart | Purchase History</title>
+        <link rel="stylesheet" href="assets/css/bootstrap.css" />
+        <link rel="icon" href="assets/images/logo.svg" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+        <style>
+            body {
+                background: white;
+                font-family: 'Segoe UI', sans-serif;
+                padding: 2rem;
+            }
+
+            .heading {
+                text-align: center;
+                font-size: 2.2rem;
+                font-weight: bold;
+                margin-bottom: 2rem;
+                color: #333;
+            }
+
+            .order-container {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 2px;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .order-card {
+                margin-bottom: 10px;
+                background: rgba(255, 255, 255, 0.15);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                border-radius: 20px;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                padding: 1rem;
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s ease;
+            }
+
+            .order-card:hover {
+                transform: translateY(-8px);
+            }
+
+            .order-img {
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+                border-radius: 15px;
+                margin-bottom: 1rem;
+            }
+
+            .order-title {
+                font-size: 1.2rem;
+                font-weight: 600;
+                color: #222;
+            }
+
+            .order-info {
+                font-size: 0.95rem;
+                margin-top: 0.5rem;
+                color: #444;
+            }
+
+            .order-status {
+                margin-top: 0.8rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .badge {
+                padding: 6px 12px;
+                border-radius: 20px;
+                font-size: 0.75rem;
+            }
+
+            .btn-confirm {
+                font-size: 0.75rem;
+                padding: 5px 10px;
+                border-radius: 10px;
+            }
+        </style>
+    </head>
+
+    <body onload="loadPurchaisedHistory();">
+
+        <!-- navigation bar -->
+
+        <nav class="row fixed-top mb-5">
+
+        </nav>
+
+        <!-- navigation bar -->
+
+        <h2 class="heading mt-5"> My Purchase History</h2>
+
+        <div class="order-container">
+
+            <div class="row gap-3">
+
+                <div class="col-12">
+
+                    <!-- Example Card -->
+
+                    <div class="row mb-3" id="mainContainer">
+
+                        <div class="col-12">
+
+                            <div class="row p-2" id="secondContainer">
+
+                                <div class="col-4">
+
+                                    <img src="#" id="product-img1" class="img-thumbnail" alt="Product">
+
+                                </div>
+                                <div class="col-6">
+
+                                    <div class="order-card">
+
+                                        <div class="order-title" id="product-title">Wireless Headphones</div>
+                                        <div class="order-info">Price: LKR  <span id="product-price">8,500.00</span></div>
+                                        <div class="order-info">Quantity:<span id="product-qty"> 1</span></div>
+                                        <div class="order-status">
+                                            <span class="badge bg-warning text-dark" id="product-order-status">Pending</span>
+                                            <button class="btn btn-success btn-confirm" id="product-order-confirm-btn">Confirm</button>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>                            
+
+                        </div>                                                
+
+                    </div>
+
+
+                    <!-- Duplicate for another product -->                    
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- footer -->
+
+        <footer>                
+
+        </footer>
+
+        <!-- footer -->s
+
+        <script src="assets/js/LoadContent.js"></script>
+        <script src="assets/js/PurchaisedHistory.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    </body>
+
+</html>

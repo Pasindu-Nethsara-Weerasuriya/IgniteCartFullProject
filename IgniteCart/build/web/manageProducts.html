@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>IgniteCart | Manage Products</title>
+        <link rel="stylesheet" href="assets/css/bootstrap.css" />
+        <link rel="icon" href="assets/images/logo.svg" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+        <style>
+            body {
+                background: linear-gradient(135deg, #fef9f9, #f0f7ff);
+                font-family: 'Segoe UI', sans-serif;
+            }
+
+            /* Header Bar */
+            .page-title {
+                background: linear-gradient(90deg, #4facfe, #00f2fe);
+                padding: 12px;
+                border-radius: 12px;
+                box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.06);
+                color: white;
+            }
+
+            .page-title h4 {
+                font-weight: 700;
+                font-size: 1.25rem;
+            }
+
+            /* Dropdown */
+            .status-select {
+                border-radius: 10px;
+                padding: 8px;
+                background: white;
+                border: 1px solid #ddd;
+                box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.04);
+                font-size: 0.9rem;
+            }
+
+            /* Product Card */
+            .product-card {
+                border: none;
+                border-radius: 14px;
+                background: white;
+                overflow: hidden;
+                box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+                transition: transform 0.25s ease, box-shadow 0.25s ease;
+            }
+
+            .product-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0px 8px 18px rgba(79, 172, 254, 0.18);
+            }
+
+            .product-img {
+                height: 150px;
+                object-fit: cover;
+                border-top-left-radius: 14px;
+                border-top-right-radius: 14px;
+            }
+
+            /* Status badges */
+            .badge-status {
+                font-size: 0.7rem;
+                padding: 3px 8px;
+                border-radius: 6px;
+                font-weight: 600;
+            }
+
+            .badge-active {
+                background: #e6f7ee;
+                color: #16a34a;
+            }
+
+            .badge-deactive {
+                background: #fdeaea;
+                color: #dc2626;
+            }
+
+            /* Category Label */
+            .product-category {
+                font-size: 0.65rem;
+                background: #f3f4f6;
+                padding: 2px 6px;
+                border-radius: 4px;
+                color: #6b7280;
+                display: inline-block;
+                margin-bottom: 4px;
+            }
+            
+            /*brand badge*/
+            .brand-badge {
+                display: inline-block;
+                font-size: 0.65rem;
+                background: #eef2ff; /* slightly different light blue */
+                color: #1e3a8a;
+                padding: 2px 6px;
+                border-radius: 4px;
+                margin-left: 4px;
+            }
+
+            /* Model badge */
+            .model-badge {
+                font-size: 0.65rem;
+                background: #eef2ff;
+                color: #4f46e5;
+                padding: 2px 6px;
+                border-radius: 4px;
+                display: inline-block;
+                margin-left: 4px;
+            }
+
+            /* Condition badge */
+            .condition-badge {
+                font-size: 0.65rem;
+                padding: 2px 6px;
+                border-radius: 4px;
+                display: inline-block;
+                margin-left: 4px;
+                font-weight: 500;
+            }
+
+            .brand-new {
+                background: #e6ffed;
+                color: #15803d;
+            }
+
+            .used {
+                background: #fff7e6;
+                color: #b45309;
+            }
+
+            .form-check-input {
+                cursor: pointer;
+            }
+        </style>
+    </head>
+
+    <body onload="loadDetails();">
+
+        <div class="container py-3">
+
+            <!-- Page Title -->
+            <div class="row mb-3">
+                <div class="col text-center">
+                    <div class="page-title">
+                        <h4>📦 Manage Your Products</h4>
+                        <div>
+                            <a href="adminpannel.php" class="text-white me-3 text-decoration-none">
+                                <i class="bi bi-house-door-fill"></i> Admin
+                            </a>
+                            <a href="manageProducts.php" class="text-white text-decoration-none">
+                                <i class="bi bi-box-seam"></i> Products
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Status Select -->
+            <div class="row mb-4">
+                <div class="col-md-3 col-sm-6 mx-auto">
+                    <select class="form-select status-select" id="changeStatus" onchange="changeStatus();">
+                        <option value="0">Change Status</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Product Cards -->
+            <div class="row g-3" id="productMainCardContainer">                
+                <!-- Product 2 -->
+                <div class="col-sm-6 col-md-4 col-lg-3" id="productSecondContainer">
+                    <div class="card product-card h-100">
+                        <img src="#" class="product-img" alt="Product Image" id="product-img-1">
+                        <div class="card-body p-2">
+                            <span class="product-category" id="product-caegory">Bags</span>
+                            <span class="brand-badge">Brand:&nbsp;<span id="product-brand">Nike</span></span>
+                            <span class="model-badge">Model:&nbsp;<span id="product-model">BAG-101</span></span>
+                            <span class="condition-badge used" id="product-quality">Used</span>
+                            <div class="d-flex justify-content-between align-items-center mb-1 mt-1">
+                                <h6 class="mb-0" id="product-title">Modern Backpack</h6>
+                                <span class="badge-status badge-deactive" id="product-status">Deactive</span>
+                            </div>
+                            <p class="text-muted small mb-1">
+                                <i class="bi bi-tag-fill"></i>Rs:-&nbsp;<span id="product-price">$39.99</span>
+                            </p>
+                            <p class="text-muted small mb-1">
+                                <i class="bi bi-box-seam"></i> Quantity:&nbsp;<span id="product-quantity">25</span>
+                            </p>
+                            <p class="text-muted small mb-2">
+                                <i class="bi bi-calendar-event"></i> Added:&nbsp;<span id="product-added-date">2025-08-02 10:20</span>
+                            </p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="productCheck">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <script src="assets/js/bootstrap.js"></script>
+        <script src="assets/js/manageProducts.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        
+    </body>
+
+</html>

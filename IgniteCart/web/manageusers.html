@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>IgniteCart | Manage Users</title>
+        <link rel="icon" href="assets/images/logo.svg" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+        <style>
+            :root {
+                --primary-start: #5b7fff;
+                --primary-end: #4251f5;
+                --success: #4ade80;
+                --danger: #f87171;
+                --text-primary: #1e293b;
+                --text-secondary: #64748b;
+                --background: #f9fafb;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Poppins', sans-serif;
+                background-color: var(--background);
+                margin: 0;
+                padding: 2rem 1rem;
+                display: flex;
+                justify-content: center;
+                min-height: 100vh;
+                color: var(--text-primary);
+            }
+
+            .container-card {
+                width: 100%;
+                max-width: 960px;
+                background-color: white;
+                border-radius: 1rem;
+                padding: 2rem;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+                overflow-x: auto;
+                animation: slideUp 0.3s ease-in-out;
+            }
+
+            .header-title {
+                font-size: 2rem;
+                font-weight: 700;
+                text-align: center;
+                background: linear-gradient(90deg, var(--primary-start), var(--primary-end));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                margin-bottom: 0.25rem;
+            }
+
+            .header-subtitle {
+                text-align: center;
+                color: var(--text-secondary);
+                margin-bottom: 1.5rem;
+            }
+
+            .search-wrapper {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.75rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .search-wrapper input {
+                width: 100%;
+                max-width: 280px;
+                padding: 10px 16px;
+                border-radius: 30px;
+                border: 1px solid #dbeafe;
+                background: #f1f5ff;
+            }
+
+            .search-wrapper button {
+                background: var(--primary-end);
+                color: white;
+                border: none;
+                border-radius: 30px;
+                padding: 10px 24px;
+                font-weight: 600;
+                box-shadow: 0 4px 12px rgba(89, 100, 243, 0.25);
+                transition: 0.3s ease;
+            }
+
+            .search-wrapper button:hover {
+                background: #2e3ba9;
+                transform: scale(1.05);
+            }
+
+            .custom-table {
+                width: 100%;
+                border-collapse: separate;
+                border-spacing: 0 10px;
+                min-width: 700px;
+            }
+
+            .custom-table thead th {
+                background: var(--primary-end);
+                color: white;
+                padding: 0.75rem 1rem;
+                text-align: center;
+                border-radius: 0.5rem;
+            }
+
+            .custom-table tbody tr {
+                background-color: #f8f9ff;
+                transition: 0.3s ease;
+            }
+
+            .custom-table tbody tr:hover {
+                background-color: #eef3ff;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            }
+
+            .custom-table td {
+                padding: 0.75rem 1rem;
+                text-align: center;
+                font-weight: 500;
+            }
+
+            .custom-table td:first-child {
+                color: var(--primary-end);
+                font-weight: 700;
+            }
+
+            .badge {
+                font-size: 0.8rem;
+                padding: 0.3em 0.9em;
+                border-radius: 9999px;
+                font-weight: 600;
+            }
+
+            .badge.active {
+                background-color: #bbf7d0;
+                color: #166534;
+                box-shadow: 0 0 10px #4ade8077;
+            }
+
+            .badge.inactive {
+                background-color: #fce7e7;
+                color: #991b1b;
+                box-shadow: 0 0 10px #f8717177;
+            }
+
+            .btn-action {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                border: none;
+                border-radius: 30px;
+                padding: 8px 16px;
+                font-weight: 700;
+                font-size: 0.85rem;
+                text-transform: uppercase;
+                color: white;
+                transition: 0.2s ease;
+            }
+
+            .btn-activate {
+                background-color: var(--success);
+            }
+
+            .btn-activate:hover {
+                background-color: #059669;
+                transform: scale(1.05);
+            }
+
+            .btn-deactivate {
+                background-color: var(--danger);
+            }
+
+            .btn-deactivate:hover {
+                background-color: #b91c1c;
+                transform: scale(1.05);
+            }
+
+            @keyframes slideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @media (max-width: 768px) {
+                .custom-table {
+                    min-width: 100%;
+                }
+            }
+        </style>
+    </head>
+    <body onload="manageUser();">
+        <section class="container-card" aria-label="Manage Users Section">
+            <h1 class="header-title">Manage Users</h1>
+            <p class="header-subtitle">Smoothly handle your users here with style and ease</p>
+
+            <div class="search-wrapper">
+                <input type="search" placeholder="Search user by email..." aria-label="Search Users" />
+                <button type="button" aria-label="Search users">
+                    Search <i class="bi bi-search"></i>
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table role="table" aria-label="Users Table" class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>user Id</th>
+                            <th>User Name</th>
+                            <th>User Email</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="main-container">
+                        <tr id="user-row-1">
+                            <td id="index">1</td>
+                            <td id="userId">87874</td>
+                            <td id="userName">John Doe</td>
+                            <td id="userEmail">john@example.com</td>
+                            <td id="userjoinDate">2025-07-30 10:15 AM</td>
+                            <td><span class="badge active" id="userStatus">Active</span></td>
+                            <td>
+                                <button class="btn-action btn-deactivate" id="status-change-1">
+                                    <i class="bi bi-person-x"></i> <span id="btn-name-1">Deactivate</span>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- JS Scripts -->
+        <script src="assets/js/bootstrap.bundle.js"></script>
+        <script src="assets/js/manageUser.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html>
+
+    <head>
+
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>IgniteCart | Admin Login</title>
+        <link rel="icon" href="assets/images/logo.svg" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <link rel="stylesheet" href="assets/css/bootstrap.css" />
+
+    </head>
+
+    <body class="adminbody">
+
+        <div class="container vh-100 justify-content-center d-flex">
+
+            <div class="row align-content-center">
+
+                <!-- header -->
+
+                <div class="col-12">
+
+                    <div class="row">
+
+                        <div class="col-12">
+
+                            <p class="text-center title01">Hi, WeLcOmE To AdMiN lOgIn</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- header -->
+
+                <!-- content -->
+
+                <div class="col-12 p-3">
+
+                    <div class="row justify-content-center">
+
+                        <!---signinbox--->
+
+                        <div class="col-12 col-lg-6 ms-0 bg-secondary bg-opacity-75 adminbox">
+
+                            <div class="row g-2 mb-4">
+
+                                <div class="col-12 mt-4 mb-2">
+
+                                    <p class="text-center title02">Sign In to Admin Account</p>
+
+                                </div>
+
+                                <!--preloader-->
+
+                                <div class="mb-4 loader d-none" id="loader">
+
+                                    <div class="justify-content-center jimu-primary-loading"></div>
+
+                                </div>
+
+                                <!--preloader-->                               
+
+                                <div class="col-12">
+
+                                    <label class="form-label">Admin Email address&nbsp;&nbsp;<i class="bi bi-envelope"></i></label>
+                                    <input type="email" class="form-control" value="" placeholder="John@gmail.com" id="email" />
+
+                                </div>
+
+                                <div class="col-12">
+
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" value="" placeholder="Enter Your Password" id="password" />
+
+                                </div>                                
+
+                                <div class="col-12 d-grid">
+
+                                    <button class="btn btn-outline-danger" onclick="adminsignin();">Sign In As Admin</button>
+
+                                </div>
+
+                                <div class="col-12 d-grid">
+
+                                    <a href="signin.html" target="_blank" class="text-center text-decoration-none link-dark" style="cursor:pointer;">Login As Custermer</a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- footer -->
+
+                    <div class="col-12 fixed-bottom">
+
+                        <p class="fw-bold text-center">&copy; 2025 IgniteCart.Lk Admin Sign In | Allright Reserved</p>
+
+                    </div>
+
+                    <!-- footer -->
+
+                    <!-- modal -->
+
+                    <div class="modal" tabindex="-1" id="adminverification">
+
+                        <div class="modal-dialog">
+
+                            <div class="modal-content bg-light bg-opacity-50">
+
+                                <div class="modal-header">
+
+                                    <h5 class="modal-title">Admin Verification</h5>
+
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                                </div>
+
+                                <div class="modal-body">
+
+                                    <div class="col-12">
+
+                                        <label class="form-label">Admin Email</label>
+                                        <input type="text" class="form-control" placeholder="Enter Your Admin Email Address" id="admail1" />
+
+                                    </div>                                    
+
+                                </div>
+
+                                <div class="modal-footer">
+
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+
+                                    <button type="button" class="btn btn-primary" onclick="verifyadminmail1();">VeRiFy EmAiLaDdReSs</button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- modal -->
+
+                </div>
+
+                <!-- content -->
+
+            </div>            
+
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="assets/js/bootstrap.js"></script>
+        <script src="assets/js/adminSignin.js"></script>
+
+    </body>
+
+</html>

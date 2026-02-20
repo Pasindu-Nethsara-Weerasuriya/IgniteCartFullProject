@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html>
+
+    <head>
+
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>IgniteCart | User Profile</title>
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <link rel="stylesheet" href="assets/css/bootstrap.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/magic/1.1.0/magic.min.css" integrity="sha512-5KJYgPF7pe0cdJAg/9X6UdHE5cN9fqjjIi8ASyIqlcsKZdHVouNRcweLGEdtrIJJxMn+GqwJBjAurCjWOvEdJQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="icon" href="assets/images/logo.svg" />
+
+    </head>
+
+    <body onload="loadData();">
+
+        <div class="container-fluid mt-5">
+
+            <!-- navigation bar -->
+
+            <nav class="row fixed-top">
+
+            </nav>
+
+            <!-- navigation bar -->
+
+            <div class="row">
+
+                <div class="col-12 mt-5">
+
+                    <div class="row mt-5 mt-lg-0 mb-1">
+
+                        <div class="col-12 mt-5 bg-body mt-lg-0 text-dark">
+
+                            <div class="row mt-5 mt-lg-0 mb-2 p-2">
+
+                                <div class="col-12">
+
+                                    <div class="row justify-content-center p-1 p-lg-0">
+
+                                        <div class="col-12 bg-success-subtle col-lg-6 border rounded">
+
+                                            <div class="row text-center">
+
+                                                <div class="col-12">
+
+                                                    <span class="badge bg-warning bg-opacity-75 text-bg-light fs-3 mt-2 mb-2">My Profile</span>
+
+                                                </div>
+
+                                                <hr />
+
+                                            </div>
+
+                                            <div class="border rounded d-flex flex-column align-items-center mb-3 p-1 py-5">
+
+                                                <div class="col-12 col-md-9 shadow-lg border rounded-3 border-success p-2 py-5">
+
+                                                    <div class="row text-center justify-content-center p-2">
+
+                                                        <img src="assets/images/user_profile.svg" class="img-fluid rounded-4 mt-2 mb-2" style="width: 150px;" id="proimg" />
+
+                                                        <div class="col-12">
+
+                                                            <div class="row">
+
+                                                                <span class="text-black"><b id="username">Welcome Pasindu Nethsara</b></span>
+                                                                <span class="text-black"><b id="profileemail"></b></span>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="col-12 bg-success-subtle mt-2 border rounded">
+
+                                                    <div class="row mt-2 mb-2">
+
+                                                        <div class="col-12 justify-content-center">
+
+                                                            <h4 class="text-center">Profile Settings</h4>
+
+                                                            <hr class="mb-4"/>
+
+                                                            <div class="mb-5 mt-3 loader d-none" id="loader">
+
+                                                                <div class="justify-content-center jimu-primary-loading"></div>
+
+                                                            </div>
+
+                                                            <div class="col-12 d-none" id="msgdiv">
+
+                                                                <div class="alert alert-danger tinRightIn" role="alert" id="msg">
+
+                                                                </div>
+
+                                                            </div>  
+
+                                                            <div class="col-12 d-none" id="msgdiv3" style="padding: 2px;">
+
+                                                                <div class="alert alert-danger" role="alert" id="msg3"></div>
+
+                                                            </div>
+
+                                                            <hr class="d-none hr1" />
+
+                                                            <div class="row p-2 py-2">
+
+                                                                <div class="col-6">
+
+                                                                    <div class="form-floating">
+
+                                                                        <input type="text" class="form-control" value="" id="fname" />
+
+                                                                        <label>First Name</label>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                                <div class="col-6">
+
+                                                                    <div class="form-floating">
+
+                                                                        <input type="text" class="form-control" value="" id="lname" />
+
+                                                                        <label>Last Name</label>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                                <div class="col-12 mt-2">
+
+                                                                    <div class="form-floating">
+
+                                                                        <input type="email" class="form-control" value="" id="email" readonly />
+
+                                                                        <label>Email Address</label>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                                <div class="col-12 mt-2">
+
+                                                                    <div class="form-floating input-group">
+
+                                                                        <input type="password" class="form-control" value="" readonly  id="password" />
+
+                                                                        <span class="input-group-text" id="pwb3"><i class="bi bi-eye"></i></span>
+
+                                                                        <label>Password</label>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                                <div class="col-12 mt-2">
+
+                                                                    <div class="form-floating">
+
+                                                                        <input type="text" class="form-control" value="" id="mobile" />
+
+                                                                        <label>Mobile</label>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                                <div class="col-12 mt-2">
+
+                                                                    <div class="form-floating">
+
+                                                                        <input type="text" class="form-control" id="regDate" value="" readonly />
+
+                                                                        <label>Register Date</label>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                                <div class="col-12 mt-2">
+
+                                                                    <div class="form-floating">
+
+                                                                        <input type="text" class="form-control" placeholder="Enter Address Line 01" id="line1" />
+
+                                                                        <label>Address Line 01</label>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                                <div class="col-12 mt-2">
+
+                                                                    <div class="form-floating">
+
+                                                                        <input type="text" class="form-control" placeholder="Enter Address Line 02" id="line2" />
+
+                                                                        <label>Address Line 02</label>
+
+                                                                    </div>
+
+                                                                </div>
+
+                                                                <div class="col-6 mt-2">
+
+                                                                    <label class="form-label">Province</label>
+
+                                                                    <select class="form-control" id="province" onchange="loadDistrict();">
+
+                                                                        <option value="0">Select Your Province</option>
+
+                                                                    </select>
+
+                                                                </div>
+
+                                                                <div class="col-6 mt-2">
+
+                                                                    <label class="form-label">District</label>
+
+                                                                    <select class="form-control" id="district" onchange="loadCity();">
+
+                                                                        <option value="0">Select Your District</option>
+
+                                                                    </select>
+
+                                                                </div>
+
+                                                                <div class="col-6 mt-2">
+
+                                                                    <label class="form-label">City</label>
+
+                                                                    <select class="form-control" id="city">
+
+                                                                        <option value="0">Select Your City</option>
+
+                                                                    </select>
+
+                                                                </div>
+
+                                                                <div class="col-6 mt-2">
+
+                                                                    <label class="form-label">Postal Code</label>
+
+                                                                    <input type="text" class="form-control" placeholder="Please enter your Postal Code" id="postalCode" />
+
+                                                                </div>                                                                                                                                
+
+                                                                <div class="col-12">
+
+                                                                    <hr />
+
+                                                                </div>
+
+                                                                <div class="col-12 d-lg-grid mt-2">
+
+                                                                    <button class="btn btn-outline-danger" onclick="signOut();">Sign Out</button>
+
+                                                                </div>
+                                                                <div class="col-12 d-lg-grid mt-2">
+
+                                                                    <button class="btn btn-outline-dark" onclick="UpdateProfileData();">Update My Profile</button>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- footer -->
+
+            <footer>                
+
+            </footer>
+
+            <!-- footer -->
+
+        </div>
+
+        <script src="assets/js/bootstrap.bundle.js"></script>
+        <script src="assets/js/SignOut.js"></script>
+        <script src="assets/js/LoadData.js"></script>
+        <script src="assets/js/UpdateProfileData.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="assets/js/LoadContent.js"></script>
+
+    </body>
+
+</html>

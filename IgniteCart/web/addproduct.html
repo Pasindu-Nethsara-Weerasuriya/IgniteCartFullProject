@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>IgniteCart | Add Products</title>
+
+        <link rel="stylesheet" href="assets/css/bootstrap.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+        <link rel="icon" href="assets/images/logo.svg" />
+        <style>
+            body {
+                font-family: 'Segoe UI', sans-serif;
+            }
+
+            .hover-shadow:hover {
+                box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+                transition: all 0.3s ease;
+            }
+
+            .form-label {
+                font-weight: 600;
+            }
+
+            .btn-outline-primary:hover {
+                background: linear-gradient(45deg, #ffc107, #ff9800);
+                color: white !important;
+                border: none;
+            }
+
+            textarea:focus,
+            input:focus,
+            select:focus {
+                border-color: #ffc107;
+                box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+            }
+
+            .section-heading {
+                border-bottom: 2px solid #ffc107;
+                padding-bottom: 0.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .card {
+                border: none;
+                border-radius: 1rem;
+            }
+
+            .input-group-text {
+                background-color: #fff8e1;
+            }
+
+            .pm {
+                width: 50px;
+                height: 30px;
+                background-color: #eaeaea;
+                border-radius: 5px;
+            }
+        </style>
+    </head>
+
+    <body class="bg-light" onload="laodMBC();">
+
+        <div class="container py-5">
+            <!-- Header -->
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-dark bg-warning py-3 px-4 rounded-3 d-inline-block shadow">
+                    <i class="fa-solid fa-cart-plus me-2"></i>Add Your Product
+                </h2>
+            </div>
+
+            <!-- Product Image Upload -->
+            <div class="card shadow mb-5">
+                <div class="card-body">
+                    <h4 class="text-center text-primary fw-bold section-heading">
+                        <i class="fa-solid fa-images me-2"></i>Product Images
+                    </h4>
+                    <div class="row text-center mb-4">
+                        <div class="col-4">
+                            <div class="border rounded-3 p-3 hover-shadow">                                
+                                <input class="form-control b2" type="file" id="img1" accept="image/*">
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="border rounded-3 p-3 hover-shadow">                                
+                                <input class="form-control b2" type="file" id="img2" accept="image/*">
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="border rounded-3 p-3 hover-shadow">                                
+                                <input class="form-control b2" type="file" id="img3" accept="image/*">
+                            </div>
+                        </div>
+                    </div>                    
+                </div>
+            </div>
+
+            <!-- New Category / Brand / Model -->
+            <div class="card shadow mb-4">
+                <div class="card-body">
+                    <h5 class="section-heading text-secondary fw-bold">
+                        <i class="fa-solid fa-tags me-2"></i>Create New Categories
+                    </h5>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" placeholder="New Category" id="ncategory" />
+                            <button class="btn btn-outline-dark mt-2" onclick="newCategory();">
+                                <i class="fa-solid fa-plus me-1"></i>Add New Category
+                            </button>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" placeholder="New Brand" id="nbrand" />
+                            <button class="btn btn-outline-dark mt-2" onclick="newBrand();">
+                                <i class="fa-solid fa-plus me-1"></i>Add New Brand
+                            </button>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" placeholder="New Model" id="nmodal" />
+                            <button class="btn btn-outline-dark mt-2" onclick="newModel();" >
+                                <i class="fa-solid fa-plus me-1"></i>Add New Model
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selection -->
+            <div class="card shadow mb-4">
+                <div class="card-body row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" id="category">
+                            <option value="0">Select Your Category</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Brand</label>
+                        <select class="form-select" id="brand" onchange="loadModel();">
+                            <option value="0">Select Your Brand</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Model</label>
+                        <select class="form-select" id="modal">
+                            <option value="0">Select Your Model</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Title & Condition -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="form-label">Product Title</label>
+                    <input type="text" class="form-control" placeholder="Enter product title" id="title" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Condition</label><br />
+                    <div class="form-check form-check-inline">
+                        <input type="radio" class="form-check-input" id="b" name="c" checked />
+                        <label for="b" class="form-check-label">Brand New</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input type="radio" class="form-check-input" id="u" name="c" />
+                        <label for="u" class="form-check-label">Used</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Color & Quantity -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="form-label">Select Color</label>
+                    <select class="form-select" id="pcolor">
+                        <option value="0">Select Product Colour</option>
+                    </select>
+                    <div class="input-group mt-2">
+                        <input type="text" class="form-control" placeholder="Add New Colour" id="ncolor_add" />
+                        <button class="btn btn-outline-dark" onclick="newpaddcolor();">Add</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Product Quantity</label>
+                    <input type="number" class="form-control" value="0" min="0" id="qty" />
+                </div>
+            </div>
+
+            <!-- Pricing & Payment -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="form-label">Cost Per Item</label>
+                    <div class="input-group">
+                        <span class="input-group-text">Rs</span>
+                        <input type="text" class="form-control" id="cost" />
+                        <span class="input-group-text">.00</span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Payment Methods</label>
+                    <div class="d-flex justify-content-around align-items-center mt-2">
+                        <div class="pm"></div>
+                        <div class="pm"></div>
+                        <div class="pm"></div>
+                        <div class="pm"></div>
+                    </div>
+                </div>
+            </div>        
+
+            <!-- Discounts -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label class="form-label">Discount (%)</label>
+                    <input type="text" class="form-control" id="dicsountpres" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Warranty</label>
+                    <input type="text" class="form-control" id="warranty" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Return Policy</label>
+                    <input type="text" class="form-control" id="retpolicy" />
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-4">
+                <label class="form-label">Product Description</label>
+                <textarea class="form-control" rows="5" id="desc" placeholder="Describe your product..."></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="text-center mt-4">
+                <button class="btn btn-success btn-lg px-5 rounded-pill shadow" onclick="addProduct();">
+                    <i class="fa-solid fa-plus me-2"></i>Add Product
+                </button>
+            </div>
+        </div>
+
+        <script src="assets/js/bootstrap.bundle.js"></script>
+        <script src="assets/js/loadProductModels.js"></script>
+        <script src="assets/js/addNewProduct.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    </body>
+
+</html>

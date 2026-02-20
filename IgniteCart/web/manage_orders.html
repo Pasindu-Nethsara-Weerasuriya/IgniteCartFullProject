@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>IgniteCart | Manage Orders</title>
+
+        <link rel="icon" href="assets/images/logo.svg" />
+        <link href="assets/css/bootstrap.css" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+        <style>
+            body {
+                background: #eef2f5;
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 2rem auto 4rem;
+            }
+
+            .page-title {
+                font-weight: 700;
+                font-size: 1.5rem;
+                color: #2c3e50;
+                text-align: center;
+                padding: 0.6rem;
+                background: linear-gradient(90deg, #f39c12, #f1c40f);
+                border-radius: 12px;
+                box-shadow: 0 5px 12px rgba(243, 156, 18, 0.3);
+                margin-bottom: 2rem;
+            }
+
+            .bulk-update {
+                background: #fff;
+                padding: 1rem 1.5rem;
+                border-radius: 15px;
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+                display: flex;
+                flex-wrap: wrap;
+                gap: 1rem;
+                align-items: center;
+            }
+
+            .bulk-update label {
+                font-weight: 600;
+                color: #34495e;
+            }
+
+            .bulk-update select {
+                flex-grow: 1;
+                padding: 0.5rem 1rem;
+                border-radius: 10px;
+                border: 1.5px solid #ccc;
+                font-weight: 600;
+            }
+
+            .bulk-update button {
+                background: #f39c12;
+                border: none;
+                padding: 0.5rem 1.5rem;
+                border-radius: 10px;
+                font-weight: 600;
+                color: white;
+                cursor: pointer;
+            }
+
+            .orders-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 1.5rem;
+                margin-top: 2rem;
+            }
+
+            .order-card {
+                background: #fff;
+                border-radius: 16px;
+                padding: 1.5rem;
+                position: relative;
+                box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+                transition: 0.3s ease;
+            }
+
+            .order-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+            }
+
+            .order-checkbox {
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+                width: 22px;
+                height: 22px;
+            }
+
+            .order-id {
+                font-weight: bold;
+                font-size: 1.2rem;
+                margin-bottom: 0.5rem;
+                color: #2c3e50;
+            }
+
+            .order-info {
+                font-size: 0.95rem;
+                color: #555;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .order-image {
+                width: 40px;
+                height: 40px;
+                object-fit: cover;
+                margin-right: 0.6rem;
+                border: 2.5px solid #f39c12;
+            }
+
+            .badge-status {
+                display: inline-block;
+                padding: 6px 14px;
+                border-radius: 30px;
+                font-weight: bold;
+                font-size: 0.85rem;
+                color: #fff;
+                margin-top: 1rem;
+                text-align: center;
+            }
+
+            .badge-pending {
+                background: linear-gradient(135deg, #f39c12, #f1c40f);
+            }
+
+            .badge-processing {
+                background: linear-gradient(135deg, #3498db, #2980b9);
+            }
+
+            .badge-shipped {
+                background: linear-gradient(135deg, #8e44ad, #9b59b6);
+            }
+
+            .badge-delivered {
+                background: linear-gradient(135deg, #27ae60, #2ecc71);
+            }
+
+            .badge-cancelled {
+                background: linear-gradient(135deg, #c0392b, #e74c3c);
+            }
+        </style>
+    </head>
+    <body onload="loadData();">
+        <div class="container">
+            <h1 class="page-title">
+                <i class="bi bi-cart-check-fill me-2"></i> Manage Orders
+            </h1>
+
+            <div class="bulk-update">
+                <label for="bulkStatusSelect">
+                    <i class="bi bi-pencil-square me-2"></i> Update Status:
+                </label>
+                <select id="bulkStatusSelect">
+                    <option value="0">Select Status</option>
+                </select>
+                <button id="applyBulkStatus" onclick="orderStatusChange();">Apply</button>
+            </div>
+
+            <div class="orders-grid" id="ordersGrid">
+                <!-- Sample Order Card -->
+                <article class="order-card" id="secondContainer">
+
+                    <input class="form-check-input order-checkbox" type="checkbox" />
+
+                    <h2 class="order-id" id="order-o-id">Order #1001</h2>
+
+                    <div class="order-info">
+                        <img src="#" alt="Product image" class="order-image" id="order-img-1" />
+                        <strong id="order-p-name">iPhone 13 Pro</strong> • Qty: <strong id="order-p-q">2</strong>
+                    </div>
+
+                    <div class="order-info">
+                        <i class="bi bi-envelope-fill"></i><span id="order-u-email">user1@example.com</span>
+                    </div>
+
+                    <div class="order-info">
+                        <i class="bi bi-person-fill"></i><span id="order-person-details">Pasan Kumara &nbsp; | &nbsp; 0771234560</span>
+                    </div>
+
+                    <div class="order-info">
+                        <i class="bi bi-geo-alt-fill"></i><span id="order-p-ad-1">285, A Road</span>
+                        <span id="order-p-ad-2">285, A Road</span>                                                
+                    </div>
+                    
+                    <div class="order-info">
+
+                        <span id="order-p-ad-3">11234</span>
+
+                    </div>
+
+                    <div class="order-info">
+
+                        <span id="order-p-ad-4">NuwaraEliya</span>
+
+                    </div>  
+
+                    <div class="order-info">
+                        <i class="bi bi-calendar"></i><span id="order-date">2025-07-01</span>
+                    </div>
+
+                    <div class="order-info">
+                        <i class="bi bi-currency-dollar"></i>Price:-&nbsp;LKR<span id="order-price">120.00</span>
+                    </div>
+
+                    <div class="badge-status badge-pending" id="order-status">Pending</div>
+                </article>
+
+                <!-- Add more dynamic cards here -->
+            </div>
+        </div>
+
+        <script src="assets/js/bootstrap.bundle.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="assets/js/ManageOrders.js"></script>
+    </body>
+</html>

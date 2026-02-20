@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Verification | IgniteCart</title>
+        <link rel="icon" href="assets/images/logo.svg" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/magic/1.1.0/magic.min.css" integrity="sha512-5KJYgPF7pe0cdJAg/9X6UdHE5cN9fqjjIi8ASyIqlcsKZdHVouNRcweLGEdtrIJJxMn+GqwJBjAurCjWOvEdJQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <link rel="stylesheet" href="assets/css/bootstrap.css" />
+    </head>
+
+    <body class="main-body">
+
+        <div class="container vh-100 justify-content-center d-flex">
+
+            <div class="row align-content-center">
+
+                <!-- Header -->
+                <div class="col-12">
+                    <div class="row">
+                        <div class="col-12">
+                            <p class="text-center title01">Welcome to World Largest online Store</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Header -->
+
+                <!-- Content -->
+                <div class="col-12 p-3">
+                    <div class="row">
+
+                        <!-- Left Image Side (Optional) -->
+                        <div class="col-6 d-none d-lg-block background"></div>
+
+                        <!-- Verification Box -->
+                        <div class="col-12 col-lg-6 ms-0 box">
+                            <div class="row g-3 mb-4">
+
+                                <div class="col-12 mt-4 mb-2">
+                                    <p class="text-center title02">Enter Verification Code</p>
+                                </div>
+
+                                <!--alaert-->
+                                
+                                <!--preloader-->
+                                
+                                <div class="mb-4 loader d-none" id="loader">
+                                    
+                                    <div class="justify-content-center jimu-primary-loading"></div>
+                                    
+                                </div>
+                                
+                                <!--preloader-->
+                                
+                                <div class="col-12 d-none" id="msgdiv">
+
+                                    <div class="alert alert-danger puffIn" role="alert" id="msg">
+
+                                    </div>
+
+                                </div>
+                                
+                                <!--alaert-->
+
+                                <div class="col-12">
+                                    <label class="form-label">Verification Code&nbsp;&nbsp;<i
+                                            class="bi bi-shield-lock"></i></label>
+                                    <input type="text" class="form-control" id="vcode" placeholder="Enter the code sent to your email" />
+                                </div>
+
+                                <div class="col-12 d-grid">
+                                    <button class="btn btn-outline-success border border-light" onclick="verifyAccount();">Verify</button>
+                                </div>
+
+                            </div>
+                        </div>
+                        <!-- Verification Box -->
+
+                    </div>
+                </div>
+                <!-- Content -->
+
+                <!-- Footer -->
+                <div class="col-12 d-lg-block fixed-bottom">
+                    <p class="text-center fw-bold fs-6">&copy; All Rights Reserved By IgniteCart.LK</p>
+                </div>
+                <!-- Footer -->
+
+            </div>
+
+        </div>
+
+        <script src="assets/js/bootstrap.js"></script>
+        <script src="assets/js/verify-account.js"></script>
+
+    </body>
+
+</html>
